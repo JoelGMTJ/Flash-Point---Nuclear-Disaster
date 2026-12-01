@@ -27,4 +27,4 @@ FIXED_LIQUIDATORS = [zone for zone in DECONTAMINATION_ZONES for _ in range(2)]
 
 def fixed_model():
     """A new model of the fixed game"""
-    return RescueModel(rng=FIXED_SEED)
+    return RescueModel(rng=FIXED_SEED, setup={"radiation": FIXED_RADIATION})
