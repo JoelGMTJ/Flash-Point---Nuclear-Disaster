@@ -60,6 +60,16 @@ class Board:
         """Damage markers placed on all the walls"""
         return sum(border["damage"] for border in self.borders.values())
 
+    # ---------- damage ----------
+    def damage_wall(self, border):
+        """Places one damage marker; with the second one the wall is destroyed"""
+        border["damage"] += 1
+        if border["damage"] >= WALL_MAX_DAMAGE:
+            border["destroyed"] = True
+
+    def destroy_door(self, border):
+        border["destroyed"] = True
+
     # ---------- what Unity receives ----------
     def cell_borders(self, c):
         """Walls and doors around a cell, each one with the neighbor on the other side"""
