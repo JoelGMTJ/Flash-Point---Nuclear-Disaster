@@ -15,7 +15,7 @@
 from collections import deque
 
 from app.map_data import DIRECTIONS, WALL, in_house
-from app.params import CLEAN, HIGH, LOW
+from app.params import CLEAN, EXTRACT_COST, HIGH, LOW
 
 
 class Radiation:
@@ -39,7 +39,7 @@ class Radiation:
         else:
             self.levels[c] = level
 
-    def raise_to(self, c, level, cause):
+    def change_level(self, c, level, cause):
         """Changes the level of a cell and reports it"""
         self.set_level(c, level)
         self.add_event("radiation", x=c[0], y=c[1], level=level, cause=cause)
@@ -47,6 +47,15 @@ class Radiation:
     def house_neighbors(self, c):
         """Cells of the house the radiation can reach from c"""
         return [n for n in self.board.open_neighbors(c) if in_house(n)]
+
+    # ---------- extraction ----------
+    def extract_cost(self, c, ap):
+        """AP that can be spent on a cell: each level costs 1"""
+        return min(self.level(c) * EXTRACT_COST, ap)
+
+    def extract(self, c, ap):
+        """Lowers as many levels as the AP pay for"""
+        self.change_level(c, self.level(c) - ap // EXTRACT_COST, "extract")
 
     # ---------- advance ----------
     def advance(self, c):
@@ -59,9 +68,9 @@ class Radiation:
         if level == HIGH:
             self.spike(c)
         elif level == LOW or self.has_high_neighbor(c):
-            self.raise_to(c, HIGH, "dice")
+            self.change_level(c, HIGH, "dice")
         else:
-            self.raise_to(c, LOW, "dice")
+            self.change_level(c, LOW, "dice")
 
     def has_high_neighbor(self, c):
         for n in self.house_neighbors(c):
@@ -86,7 +95,7 @@ class Radiation:
             if not in_house(n):
                 return                     # it leaves the house: ignored
             if self.level(n) != HIGH:
-                self.raise_to(n, HIGH, "spike")
+                self.change_level(n, HIGH, "spike")
                 return
             c = n
 
@@ -107,7 +116,7 @@ class Radiation:
             c = queue.popleft()
             for n in self.house_neighbors(c):
                 if self.level(n) == LOW:
-                    self.raise_to(n, HIGH, "spread")
+                    self.change_level(n, HIGH, "spread")
                     queue.append(n)
 
     # ---------- what Unity receives ----------

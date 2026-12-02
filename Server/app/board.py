@@ -36,6 +36,10 @@ class Board:
         """Wall or door between two neighboring cells, or None if there is nothing"""
         return self.borders.get(border_key(a, b))
 
+    def is_door(self, a, b):
+        border = self.border_between(a, b)
+        return border is not None and border["type"] == DOOR
+
     def is_blocked(self, a, b):
         """Is there a wall or a closed door between these two neighboring cells?"""
         border = self.border_between(a, b)
@@ -69,6 +73,9 @@ class Board:
 
     def destroy_door(self, border):
         border["destroyed"] = True
+
+    def open_door(self, border):
+        border["open"] = True
 
     # ---------- what Unity receives ----------
     def cell_borders(self, c):
