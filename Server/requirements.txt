@@ -3,6 +3,10 @@ mesa>=3.5,<4
 fastapi>=0.115
 uvicorn[standard]>=0.30
 
+# Statistics and drawing
+pandas>=2.2
+matplotlib>=3.9
+
 # Tests
 pytest>=8
 httpx>=0.27

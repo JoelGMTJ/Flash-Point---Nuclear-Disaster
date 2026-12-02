@@ -27,4 +27,19 @@ FIXED_LIQUIDATORS = [zone for zone in DECONTAMINATION_ZONES for _ in range(2)]
 
 def fixed_model():
     """A new model of the fixed game"""
-    return RescueModel(rng=FIXED_SEED, setup={"radiation": FIXED_RADIATION})
+    return RescueModel(rng=FIXED_SEED, setup={"radiation": FIXED_RADIATION, "pois": FIXED_POIS})
+
+
+def empty_model(radiation=()):
+    """A model without POIs, to prepare a board by hand"""
+    return RescueModel(rng=FIXED_SEED, setup={"radiation": radiation, "pois": []})
+
+
+def add_poi(model, c, victim=True, revealed=False):
+    """Places a POI that is known to be a victim or a false alarm"""
+    model.pois.deck.append(victim)
+    model.pois.place(c)
+    poi = model.pois.at(c)
+    if revealed and not poi["revealed"]:
+        model.pois.reveal(poi)
+    return poi
