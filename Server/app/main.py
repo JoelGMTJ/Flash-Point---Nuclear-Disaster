@@ -4,7 +4,7 @@ Endpoints:
 - GET  /health                  -> check that the server is alive
 - GET  /map                     -> the board at the start (to build the scene in Unity)
 - POST /sessions                -> creates a new game; returns its id, board and state
-- POST /sessions/{id}/step      -> advances the game one step and returns its state
+- POST /sessions/{id}/step      -> plays the turn of one liquidator and returns the state
 
 To run it, from Server/:  python -m uvicorn app.main:app --reload
 """
