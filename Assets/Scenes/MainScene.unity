@@ -5789,13 +5789,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 410087039}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.24173096, y: -0.22144924, z: 0.80708826, w: 0.49105495}
-  m_LocalPosition: {x: 45.118347, y: -5.9598665, z: 67.026}
+  m_LocalRotation: {x: 0.4002448, y: -0.21169582, z: 0.5715766, w: 0.68431664}
+  m_LocalPosition: {x: 0, y: 20, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1291745668}
-  m_LocalEulerAnglesHint: {x: 143.49701, y: -887.593, z: -1498.529}
+  m_LocalEulerAnglesHint: {x: 127.834, y: -884.123, z: -1532.449}
 --- !u!114 &410087042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8322,7 +8322,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 119833629803062276, guid: 7653902728ca5f9848016e61dcc5c182, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1961508595}
   m_SourcePrefab: {fileID: 100100000, guid: 7653902728ca5f9848016e61dcc5c182, type: 3}
 --- !u!4 &542845478 stripped
 Transform:
@@ -10920,6 +10923,7 @@ Transform:
   - {fileID: 1308924697}
   - {fileID: 1595233132}
   - {fileID: 798407749}
+  - {fileID: 1575309125}
   m_Father: {fileID: 627594272}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &739334592
@@ -21926,6 +21930,53 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6494209924957826615, guid: 5cd091df0b0e64764912660f3b595084, type: 3}
   m_PrefabInstance: {fileID: 1567104932}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1575309124
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1575309125}
+  - component: {fileID: 1575309126}
+  m_Layer: 0
+  m_Name: PointsOfInterest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1575309125
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575309124}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 735119435}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1575309126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575309124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97570e4fdc1e19d48a9c79c293437266, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PointsOfInterestBoard
+  prefab: {fileID: 721789557801605376, guid: 22b3a5e18fc0571a4a06e288bd74eebe, type: 3}
+  tilesRoot: {fileID: 1308924697}
+  heightOffset: 0.03
 --- !u!1001 &1576569551
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28758,6 +28809,40 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6494209924957826615, guid: 5cd091df0b0e64764912660f3b595084, type: 3}
   m_PrefabInstance: {fileID: 1961014008}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1961508592 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 119833629803062276, guid: 7653902728ca5f9848016e61dcc5c182, type: 3}
+  m_PrefabInstance: {fileID: 542845477}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1961508595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961508592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &1963812983
 PrefabInstance:
   m_ObjectHideFlags: 0
