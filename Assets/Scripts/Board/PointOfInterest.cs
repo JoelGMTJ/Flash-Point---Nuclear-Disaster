@@ -3,13 +3,18 @@ using UnityEngine;
 using UnityEngine.Events;
 
 // Punto de interés (la "?" del juego original): un sonar animado sobre una casilla.
-// Cuando un rescatador llega a la casilla se llama Reveal() y el sonar se desvanece.
+// Cuando un rescatador llega a la casilla se llama Reveal() y el sonar se desvanece;
+// si era una víctima, PointsOfInterestBoard pone su ficha en la casilla.
 // Normalmente no se usa directo: PointsOfInterestBoard.Instance.Place(x, y) / Reveal(x, y).
 public class PointOfInterest : MonoBehaviour
 {
     [Header("Casilla (misma convención que TX,Y)")]
     [SerializeField] private int x;
     [SerializeField] private int y;
+
+    [Header("Qué hay escondido")]
+    [Tooltip("true = víctima, false = falsa alarma")]
+    [SerializeField] private bool isVictim = true;
 
     [Header("Sonar")]
     [SerializeField] private Renderer sonar;
@@ -26,6 +31,7 @@ public class PointOfInterest : MonoBehaviour
     public int X => x;
     public int Y => y;
     public bool Revealed => revealed;
+    public bool IsVictim { get => isVictim; set => isVictim = value; }
     public string TileName => $"T{x},{y}";
 
     public void Setup(int tileX, int tileY)
@@ -82,5 +88,13 @@ public class PointOfInterest : MonoBehaviour
         sonar.SetPropertyBlock(block);
     }
 
-    [ContextMenu("Revelar (el rescatador llegó)")] private void RevealFromMenu() => Reveal();
+    [ContextMenu("Revelar (el rescatador llegó)")]
+    private void RevealFromMenu()
+    {
+        // Por el tablero, para que aparezca la víctima si la hay
+        if (PointsOfInterestBoard.Instance != null && PointsOfInterestBoard.Instance.Get(x, y) == this)
+            PointsOfInterestBoard.Instance.Reveal(x, y);
+        else
+            Reveal();
+    }
 }
