@@ -51,7 +51,7 @@ def draw(ax, model):
     for lq in model.liquidators():
         # 6 places inside the cell, so they do not cover each other
         x = lq.pos[0] - 0.3 + 0.3 * ((lq.number - 1) % 3)
-        y = lq.pos[1] - 0.28 + 0.56 * ((lq.number - 1) // 3)
+        y = lq.pos[1] - 0.28 + 0.56 * ((lq.number - 1) // 3 % 2)
         color = "#b03090" if lq.carrying is not None else "#205080"
         ax.text(x, y, str(lq.number), ha="center", va="center", fontsize=9, color="white",
                 bbox={"boxstyle": "circle", "facecolor": color, "edgecolor": "none"})

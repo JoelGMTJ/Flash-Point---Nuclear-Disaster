@@ -20,7 +20,8 @@ def cell_as_dict(c):
 
 
 class Board:
-    def __init__(self):
+    def __init__(self, max_damage=HOUSE_MAX_DAMAGE):
+        self.max_damage = max_damage   # damage that makes the house collapse
         self.borders = {}          # {border key: border}
         for i, (a, b) in enumerate(INNER_WALLS + OUTER_WALLS, start=1):
             self.add_border(f"W{i}", WALL, a, b)
@@ -115,7 +116,7 @@ class Board:
             "boardH": BOARD_H,
             "house": {"minX": HOUSE_MIN_X, "maxX": HOUSE_MAX_X,
                       "minY": HOUSE_MIN_Y, "maxY": HOUSE_MAX_Y},
-            "houseMaxDamage": HOUSE_MAX_DAMAGE,
+            "houseMaxDamage": self.max_damage,
             "wallMaxDamage": WALL_MAX_DAMAGE,
             "entrances": entrances,
             "decontaminationZones": [cell_as_dict(c) for c in DECONTAMINATION_ZONES],
