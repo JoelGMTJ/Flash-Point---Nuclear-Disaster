@@ -83,7 +83,7 @@ public class HouseHealth : MonoBehaviour
         if (countDoors)
             foreach (Door d in doors) if (d != null) total += d.MaxHealth - d.Health;
 
-        total = Mathf.Min(total, maxDamage);
+        // Sin tope: igual que el servidor, el último golpe puede pasar de 24 (la aguja se queda en 24)
         if (total == damage) return;
 
         bool wasCollapsed = IsCollapsed;

@@ -14,8 +14,8 @@ using UnityEngine;
 //   afuera (PerimeterOffset), como las paredes exteriores originales.
 // - Carpetas: Walls/OuterWalls, Walls/InnerWalls, Walls/Doors/OutsideDoors y
 //   Walls/Doors/InsideDoors.
-// - Nombre provisional: "<Tipo> TX,Y-TX,Y" con las dos casillas que separa la pieza
-//   (misma convención TX,Y que las casillas).
+// - Nombre: el id del servidor ("W12", "D3", "E1"; ver ServerBorders), según las dos casillas
+//   que separa la pieza. Si una pieza no existe en el servidor queda como "<Tipo> TX,Y-TX,Y".
 //
 // Menú: Tools > Flash Point > Alinear y ordenar paredes y puertas
 public static class BoardPiecesOrganizer
@@ -30,7 +30,7 @@ public static class BoardPiecesOrganizer
     private const float PieceBaseY = 1.95f;
     private const float PerimeterOffset = 0.10f;
 
-    // Nombres provisionales de cada tipo (cámbialos aquí cuando decidas la nomenclatura)
+    // Nombres para las piezas que no están en el servidor
     private const string WallName = "Wall";
     private const string DoorInsideName = "DoorIn";
     private const string DoorOutsideName = "DoorOut";
@@ -141,8 +141,14 @@ public static class BoardPiecesOrganizer
             }
 
             string prefix = p.prefab == WallPrefab ? WallName : p.prefab == DoorInsidePrefab ? DoorInsideName : DoorOutsideName;
-            p.name = $"{prefix} {tileA}-{tileB}";
-            p.sortKey = $"{(p.alongZ ? 0 : 1)}_{p.line:D2}_{p.cell:D2}";
+            string serverId = ServerBorders.IdBetween(TileOf(tileA), TileOf(tileB));
+            p.name = serverId ?? $"{prefix} {tileA}-{tileB}";
+            if (serverId == null) report.AppendLine($"Aviso: '{p.name}' no existe en el servidor.");
+            else if ((prefix == WallName) != serverId.StartsWith("W"))
+                report.AppendLine($"Aviso: '{prefix} {tileA}-{tileB}' es {serverId} en el servidor (otro tipo de pieza).");
+            p.sortKey = serverId != null
+                ? $"0_{ServerBorders.Number(serverId):D3}"
+                : $"1_{(p.alongZ ? 0 : 1)}_{p.line:D2}_{p.cell:D2}";
 
             string slot = $"{(p.alongZ ? "Z" : "X")}{p.line}_{p.cell}";
             if (used.TryGetValue(slot, out Piece other))
@@ -219,5 +225,12 @@ public static class BoardPiecesOrganizer
         Undo.RegisterCreatedObjectUndo(go, "Crear carpeta");
         go.transform.SetParent(parent, false);
         return go.transform;
+    }
+
+    // "T3,4" -> (3, 4)
+    private static Vector2Int TileOf(string tile)
+    {
+        Match m = Regex.Match(tile, @"^T(\d+),(\d+)$");
+        return new Vector2Int(int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value));
     }
 }

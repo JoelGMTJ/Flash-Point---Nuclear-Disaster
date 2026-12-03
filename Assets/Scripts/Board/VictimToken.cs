@@ -80,9 +80,23 @@ public class VictimToken : MonoBehaviour
         StartCoroutine(ShrinkAndDestroy());
     }
 
+    // Murió: se pinta de rojo, se encoge y desaparece
+    public void Die()
+    {
+        carrier = null;
+        if (scaleRoutine != null) StopCoroutine(scaleRoutine);
+        if (icon != null) icon.color = new Color(1f, 0.25f, 0.2f, 1f);
+        StartCoroutine(ShrinkAndDestroy());
+    }
+
     private void LateUpdate()
     {
-        if (carrier == null) return;
+        // En el piso: la cara sigue derecha aunque la cámara gire alrededor del tablero
+        if (carrier == null)
+        {
+            if (Camera.main != null) transform.rotation = FloorRotation();
+            return;
+        }
         transform.position = carrier.position + Vector3.up * carriedHeight;
         Camera cam = Camera.main;
         // El ícono es hijo acostado: su cara mira hacia el "arriba" de este objeto,
@@ -94,12 +108,17 @@ public class VictimToken : MonoBehaviour
     {
         BoardGrid grid = BoardGrid.Instance;
         if (grid != null && grid.TryGetCenter(x, y, out Vector3 c)) transform.position = c + Vector3.up * 0.04f;
-        // El ícono está acostado (hijo rotado 90°); la parte de arriba de la cara apunta lejos de la cámara
+        transform.rotation = FloorRotation();
+    }
+
+    // El ícono está acostado (hijo rotado 90°); la parte de arriba de la cara apunta lejos de la cámara
+    private static Quaternion FloorRotation()
+    {
         Camera cam = Camera.main;
         Vector3 up = cam != null ? cam.transform.up : Vector3.forward;
         up.y = 0f;
         if (up.sqrMagnitude < 1e-4f) up = Vector3.forward;
-        transform.rotation = Quaternion.LookRotation(up.normalized, Vector3.up);
+        return Quaternion.LookRotation(up.normalized, Vector3.up);
     }
 
     private void PlayScale(float from, float to)

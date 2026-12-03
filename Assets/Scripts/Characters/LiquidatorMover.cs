@@ -21,9 +21,9 @@ public class LiquidatorMover : MonoBehaviour
 
     [Header("Movimiento")]
     [Tooltip("Grados por segundo al girar")]
-    [SerializeField, Min(1)] private float turnSpeed = 540f;
+    [SerializeField, Min(1)] private float turnSpeed = 1080f;
     [Tooltip("Unidades por segundo al deslizarse (una casilla mide 2.5)")]
-    [SerializeField, Min(0.1f)] private float moveSpeed = 4f;
+    [SerializeField, Min(0.1f)] private float moveSpeed = 8f;
     [Tooltip("Si es menor a este ángulo ya no gira antes de avanzar")]
     [SerializeField, Range(0, 45)] private float facingTolerance = 2f;
 

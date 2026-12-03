@@ -19,6 +19,7 @@ using UnityEngine.Events;
 //   PointsOfInterestBoard.Instance.RescueVictim(3, 5);             // la víctima salió de la casa
 //   PointsOfInterestBoard.Instance.PickUpVictim(3, 5, liquidador.transform);  // la carga
 //   PointsOfInterestBoard.Instance.RescueCarried(liquidador.transform);       // la que carga, rescatada
+//   PointsOfInterestBoard.Instance.LoseVictim(3, 5);                          // la víctima murió
 public class PointsOfInterestBoard : MonoBehaviour
 {
     public static PointsOfInterestBoard Instance { get; private set; }
@@ -34,6 +35,8 @@ public class PointsOfInterestBoard : MonoBehaviour
 
     [Header("Eventos")]
     public UnityEvent<int, int, bool> onRevealed; // x, y, ¿era víctima?
+    public UnityEvent onVictimRescued;            // una víctima salió de la casa
+    public UnityEvent onVictimLost;               // una víctima murió
 
     private readonly Dictionary<Vector2Int, Vector3> tileCenters = new Dictionary<Vector2Int, Vector3>();
     private readonly Dictionary<Vector2Int, PointOfInterest> points = new Dictionary<Vector2Int, PointOfInterest>();
@@ -63,9 +66,11 @@ public class PointsOfInterestBoard : MonoBehaviour
         Refresh();
     }
 
+    // Con el servidor conectado se apaga: el servidor dice cuándo se revela y qué era
+    public bool RevealOnArrival { get => revealOnArrival; set => revealOnArrival = value; }
+
     private void Start()
     {
-        if (!revealOnArrival) return;
         liquidators = FindObjectsByType<LiquidatorMover>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         foreach (LiquidatorMover m in liquidators) m.onArrived.AddListener(OnLiquidatorArrived);
     }
@@ -79,7 +84,7 @@ public class PointsOfInterestBoard : MonoBehaviour
 
     private void OnLiquidatorArrived(int x, int y)
     {
-        if (Has(x, y)) Reveal(x, y);
+        if (revealOnArrival && Has(x, y)) Reveal(x, y);
     }
 
     // Vuelve a leer las casillas y los puntos que ya estén puestos en la escena
@@ -243,6 +248,7 @@ public class PointsOfInterestBoard : MonoBehaviour
         if (v == null) return false;
         carried.Remove(liquidator);
         v.Rescue();
+        onVictimRescued?.Invoke();
         return true;
     }
 
@@ -253,6 +259,52 @@ public class PointsOfInterestBoard : MonoBehaviour
         if (!victims.TryGetValue(key, out VictimToken v) || v == null) return false;
         victims.Remove(key);
         v.Rescue();
+        onVictimRescued?.Invoke();
+        return true;
+    }
+
+    // La víctima de la casilla murió (la alcanzó la radiación alta): desaparece en rojo
+    public bool LoseVictim(int x, int y)
+    {
+        var key = new Vector2Int(x, y);
+        if (!victims.TryGetValue(key, out VictimToken v) || v == null) return false;
+        victims.Remove(key);
+        v.Die();
+        onVictimLost?.Invoke();
+        return true;
+    }
+
+    // Un punto de interés con víctima que la radiación alcanzó antes de revelarlo:
+    // en el juego original esa víctima se pierde
+    public bool LosePointOfInterest(int x, int y)
+    {
+        PointOfInterest p = Get(x, y);
+        if (p == null) return false;
+        points.Remove(new Vector2Int(x, y));
+        bool wasVictim = p.IsVictim;
+        p.Reveal();
+        if (wasVictim) onVictimLost?.Invoke();
+        return wasVictim;
+    }
+
+    // La víctima que cargaba el liquidador murió (la radiación lo alcanzó)
+    public bool LoseCarried(Transform liquidator)
+    {
+        VictimToken v = GetCarriedVictim(liquidator);
+        if (v == null) return false;
+        carried.Remove(liquidator);
+        v.Die();
+        onVictimLost?.Invoke();
+        return true;
+    }
+
+    // Quita un sonar sin revelarlo ni contar nada (para sincronizar con el servidor)
+    public bool RemovePoint(int x, int y)
+    {
+        var key = new Vector2Int(x, y);
+        if (!points.TryGetValue(key, out PointOfInterest p)) return false;
+        points.Remove(key);
+        if (p != null) Destroy(p.gameObject);
         return true;
     }
 }
