@@ -25964,7 +25964,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ServerConnection
   baseUrl: http://127.0.0.1:8000
-  seed: -1
+  seed: 47
   timeoutSeconds: 5
   applier: {fileID: 1590610127}
   startOnPlay: 1
