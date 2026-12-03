@@ -16,7 +16,7 @@ def play(seed):
     while not model.over:
         model.step()
     last = model.datacollector.get_model_vars_dataframe().iloc[-1]
-    return {"Seed": seed, "Result": model.result, "Reason": model.reason, **last.to_dict()}
+    return {"Seed": seed, **last.to_dict()}
 
 
 def main():

@@ -38,7 +38,7 @@ def brute_force(board, radiation, start, carrying):
 
 def test_clean_cells_cost_one():
     board, radiation = make()
-    assert Routes(board, radiation, (1, 2)).ap_to((4, 2)) == 3
+    assert Routes(board, radiation, (1, 3)).ap_to((2, 5)) == 3
 
 
 def test_diagonals_cost_two_steps():
@@ -47,10 +47,10 @@ def test_diagonals_cost_two_steps():
 
 
 def test_low_radiation_costs_the_same_and_high_costs_two():
-    board, radiation = make(low=[(2, 2)])
-    assert Routes(board, radiation, (1, 2)).ap_to((2, 2)) == 1
-    board, radiation = make(high=[(2, 2)])
-    assert Routes(board, radiation, (1, 2)).ap_to((2, 2)) == 2
+    board, radiation = make(low=[(2, 3)])
+    assert Routes(board, radiation, (1, 3)).ap_to((2, 3)) == 1
+    board, radiation = make(high=[(2, 3)])
+    assert Routes(board, radiation, (1, 3)).ap_to((2, 3)) == 2
 
 
 def test_closed_door_costs_one_more():

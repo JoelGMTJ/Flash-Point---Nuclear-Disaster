@@ -20,7 +20,7 @@ def types(model):
 def test_two_liquidators_in_each_zone():
     model = empty_model()
     cells = [lq.pos for lq in model.liquidators()]
-    assert cells == [(1, 2), (1, 2), (8, 1), (8, 1), (10, 7), (10, 7)]
+    assert cells == [(1, 3), (1, 3), (8, 1), (8, 1), (10, 7), (10, 7)]
     assert [lq.number for lq in model.liquidators()] == [1, 2, 3, 4, 5, 6]
 
 
@@ -110,29 +110,29 @@ def test_r1_leaves_if_the_cell_would_rise_again():
 
 
 def test_r3_carries_the_victim_to_the_way_out():
-    model, lq = make((4, 2))
-    lq.pick_up(add_poi(model, (4, 2), revealed=True))
+    model, lq = make((4, 3))
+    lq.pick_up(add_poi(model, (4, 3), revealed=True))
     lq.step()
-    assert lq.pos == (2, 2)
+    assert lq.pos == (3, 3)
     lq.step()
     assert model.rescued == 1
 
 
 def test_r3_opens_doors():
-    model, lq = make((3, 3))
-    lq.pick_up(add_poi(model, (3, 3), revealed=True))
+    model, lq = make((4, 3))
+    lq.pick_up(add_poi(model, (4, 3), revealed=True))
     lq.act()
     assert types(model)[-1] == "door_opened"
 
 
 def test_r3_extracts_the_radiation_in_its_way():
-    model, lq = make((3, 2), radiation=[(2, 2)])
-    lq.pick_up(add_poi(model, (3, 2), revealed=True))
+    model, lq = make((3, 3), radiation=[(2, 3)])
+    lq.pick_up(add_poi(model, (3, 3), revealed=True))
     lq.act()
-    assert model.radiation.level((2, 2)) == CLEAN
+    assert model.radiation.level((2, 3)) == CLEAN
     assert lq.ap == 2
     lq.act()
-    assert lq.pos == (2, 2)
+    assert lq.pos == (2, 3)
 
 
 def test_carriers_never_enter_high():

@@ -129,7 +129,7 @@ def test_saved_ap_let_the_helper_come_from_farther():
     model, carrier, _, _ = relay_scene()
     for number in [2, 3, 4, 5, 6]:
         place(model, {number: (10, 8)})
-    place(model, {2: (1, 4)})                   # 5 AP away
+    place(model, {2: (1, 3)})                   # 5 AP away (through D1)
     assert model.tasks.helper_for(carrier) is None
     model.get_liquidator(2).saved_ap = 1
     assert model.tasks.helper_for(carrier) is model.get_liquidator(2)

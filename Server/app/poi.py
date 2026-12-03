@@ -3,7 +3,7 @@
 # Each one is a victim or a false alarm. The false alarms are removed when they
 # are revealed; the victims stay until they are rescued or lost.
 #
-# There are always 3 on the board while the deck lasts. The hidden ones, the
+# There are always 3 on the board while the deck lasts (pois_on_board of the model). The hidden ones, the
 # victims on the floor and the carried victims all count.
 #
 # A POI is a dictionary:
@@ -13,7 +13,7 @@
 #   - revealed: True or False.
 #   - carrier: number of the liquidator who carries it, or None.
 
-from app.params import CLEAN, FALSE_ALARMS, POIS_ON_BOARD, VICTIMS
+from app.params import CLEAN, FALSE_ALARMS, VICTIMS
 
 
 class PointsOfInterest:
@@ -53,7 +53,7 @@ class PointsOfInterest:
 
     def replenish(self):
         """Places new POIs with the dice until there are 3 (or the deck runs out)"""
-        while len(self.active) < POIS_ON_BOARD and len(self.deck) > 0:
+        while len(self.active) < self.model.pois_on_board and len(self.deck) > 0:
             c = self.model.roll_cell()
             while self.at(c) is not None:
                 c = self.model.roll_cell()

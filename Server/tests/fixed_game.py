@@ -8,7 +8,7 @@ from app.map_data import DECONTAMINATION_ZONES
 from app.model import RescueModel
 
 # Seed of the dice and of the deck shuffle
-FIXED_SEED = 2026
+FIXED_SEED = 47     # without setup (like POST /sessions), the liquidators win on the new map
 
 # Cells that start at level 2
 FIXED_RADIATION = [

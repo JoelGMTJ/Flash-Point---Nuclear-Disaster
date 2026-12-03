@@ -20,9 +20,7 @@ import mesa
 
 from app.map_data import BOARD_H, BOARD_W, in_house
 from app.navigation import Routes
-from app.params import (
-    AP_PER_TURN, DOOR_COST, HIGH, MAX_SAVED_AP, MOVE_CARRYING_COST, MOVE_COST, MOVE_HIGH_COST,
-)
+from app.params import DOOR_COST, HIGH, MOVE_CARRYING_COST, MOVE_COST, MOVE_HIGH_COST
 
 
 class Liquidator(mesa.Agent):
@@ -56,7 +54,7 @@ class Liquidator(mesa.Agent):
 
     # ---------- turn ----------
     def step(self):
-        self.ap = self.saved_ap + AP_PER_TURN
+        self.ap = self.saved_ap + self.model.ap_per_turn
         self.saved_ap = 0
         self.goal = None
         self.add_event("turn", round=self.model.round, ap=self.ap)
@@ -64,7 +62,7 @@ class Liquidator(mesa.Agent):
             pass
         if self.model.over:
             return
-        self.saved_ap = min(MAX_SAVED_AP, self.ap)
+        self.saved_ap = min(self.model.max_saved_ap, self.ap)
         self.ap = 0
         self.add_event("save_ap", ap=self.saved_ap)
 

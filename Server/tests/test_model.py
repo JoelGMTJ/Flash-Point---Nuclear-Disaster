@@ -2,9 +2,14 @@
 
 import json
 
+from mesa.batchrunner import batch_run
+
 from app.map_data import in_house
 from app.model import RescueModel
-from app.params import HIGH, HOUSE_MAX_DAMAGE, LOW, VICTIMS_TO_LOSE, VICTIMS_TO_WIN
+from app.params import (
+    AP_PER_TURN, HIGH, HOUSE_MAX_DAMAGE, LIQUIDATORS, LOW, MAX_SAVED_AP, POIS_ON_BOARD,
+    VICTIMS_TO_LOSE, VICTIMS_TO_WIN,
+)
 from tests.fixed_game import FIXED_RADIATION, add_poi, empty_model, fixed_model
 
 
@@ -207,8 +212,8 @@ def test_the_seventh_rescue_wins():
     model = empty_model()
     model.rescued = 6
     liquidator = model.get_liquidator(1)
-    liquidator.pos = (2, 2)
-    liquidator.pick_up(add_poi(model, (2, 2), revealed=True))
+    liquidator.pos = (2, 3)
+    liquidator.pick_up(add_poi(model, (2, 3), revealed=True))
     model.step()
     assert (model.over, model.result, model.reason) == (True, "win", "rescued")
     assert "roll" not in [e["type"] for e in model.events]
@@ -252,4 +257,64 @@ def test_data_collector():
         model.step()
     data = model.datacollector.get_model_vars_dataframe()
     assert len(data) == 6                       # the start and 5 turns
-    assert list(data.columns) == ["Round", "Rescued", "Lost", "Damage", "Radiation"]
+    assert list(data.columns) == ["Round", "Rescued", "Lost", "Damage", "Radiation", "Result",
+                                  "Reason"]
+
+
+# ---------- parameters ----------
+def test_default_parameters_are_the_ones_of_the_game():
+    model = RescueModel(rng=0)
+    assert len(model.liquidators()) == LIQUIDATORS
+    assert (model.ap_per_turn, model.max_saved_ap) == (AP_PER_TURN, MAX_SAVED_AP)
+    assert (model.pois_on_board, model.board.max_damage) == (POIS_ON_BOARD, HOUSE_MAX_DAMAGE)
+    assert model.board.as_dict()["houseMaxDamage"] == HOUSE_MAX_DAMAGE
+
+
+def test_liquidators_are_shared_out_among_the_zones():
+    for number, zones in [(1, [(1, 3)]), (3, [(1, 3), (8, 1), (10, 7)]),
+                          (4, [(1, 3), (1, 3), (8, 1), (10, 7)]),
+                          (6, [(1, 3), (1, 3), (8, 1), (8, 1), (10, 7), (10, 7)])]:
+        model = RescueModel(rng=0, n_liquidators=number)
+        assert [lq.pos for lq in model.liquidators()] == zones
+
+
+def test_a_round_has_one_turn_for_each_liquidator():
+    model = RescueModel(rng=0, n_liquidators=4)
+    for _ in range(4):
+        model.step()
+    assert (model.round, model.turn) == (2, 1)
+
+
+def test_rule_parameters():
+    model = RescueModel(rng=0, ap_per_turn=6, start_radiation=4, pois_on_board=5,
+                        house_max_damage=40)
+    assert len(model.radiation.levels) <= 4
+    assert len(model.pois.active) == 5
+    assert model.board.as_dict()["houseMaxDamage"] == 40
+    model.step()
+    assert model.events[0]["ap"] == 6
+
+
+def test_saved_ap_limit():
+    model = RescueModel(rng=0, max_saved_ap=1)
+    liquidator = model.get_liquidator(1)
+    liquidator.act = lambda: False              # it does nothing and tries to save its 4 AP
+    liquidator.step()
+    assert liquidator.saved_ap == 1
+
+
+def test_every_game_ends_with_other_parameters():
+    for seed, number in enumerate([1, 2, 9, 12]):
+        model = RescueModel(rng=seed, n_liquidators=number, ap_per_turn=3, start_radiation=6,
+                            house_max_damage=40)
+        while not model.over:
+            model.step()
+            assert model.steps < 2000
+        assert not model.running
+
+
+def test_batch_run():
+    results = batch_run(RescueModel, parameters={"n_liquidators": [3, 6]}, rng=[1, 2],
+                        max_steps=1000, display_progress=False)
+    assert len(results) == 4
+    assert all(r["Result"] in ["win", "lose"] for r in results)

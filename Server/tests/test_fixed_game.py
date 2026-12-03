@@ -23,7 +23,7 @@ def test_deck():
 
 
 def test_two_liquidators_in_each_zone():
-    assert FIXED_LIQUIDATORS == [(1, 2), (1, 2), (8, 1), (8, 1), (10, 7), (10, 7)]
+    assert FIXED_LIQUIDATORS == [(1, 3), (1, 3), (8, 1), (8, 1), (10, 7), (10, 7)]
 
 
 def test_the_game_repeats_exactly():
