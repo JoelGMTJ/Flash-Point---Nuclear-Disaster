@@ -60,13 +60,13 @@ def test_entrances_are_open():
 
 
 def test_outer_wall_blocks():
-    assert Board().is_blocked((1, 3), (2, 3))
+    assert Board().is_blocked((1, 2), (2, 2))
 
 
 def test_destroyed_outer_wall_is_a_way_out():
     board = Board()
-    board.border_between((1, 3), (2, 3))["destroyed"] = True
-    assert (1, 3) in board.open_neighbors((2, 3))
+    board.border_between((1, 2), (2, 2))["destroyed"] = True
+    assert (1, 2) in board.open_neighbors((2, 2))
 
 
 def test_whole_house_is_connected_with_open_doors():
@@ -81,7 +81,7 @@ def test_house_damage():
     board = Board()
     assert board.house_damage() == 0
     board.border_between((2, 2), (2, 3))["damage"] = 2
-    board.border_between((1, 3), (2, 3))["damage"] = 1
+    board.border_between((1, 2), (2, 2))["damage"] = 1
     assert board.house_damage() == 3
 
 

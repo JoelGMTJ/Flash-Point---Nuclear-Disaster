@@ -118,7 +118,7 @@ def test_irradiated_carrier_loses_its_victim():
     liquidator.pick_up(poi)
     model.radiation.set_level((3, 6), HIGH)
     model.resolve_effects()
-    assert liquidator.pos == (1, 2)            # the closest decontamination zone
+    assert liquidator.pos == (1, 3)            # the closest decontamination zone
     assert liquidator.carrying is None
     assert liquidator.saved_ap == 0
     assert model.lost == 1
@@ -127,12 +127,12 @@ def test_irradiated_carrier_loses_its_victim():
 
 def test_leaving_the_house_rescues_the_victim():
     model = empty_model()
-    poi = add_poi(model, (2, 2), revealed=True)
+    poi = add_poi(model, (2, 3), revealed=True)
     liquidator = model.get_liquidator(1)
-    liquidator.pos = (2, 2)
+    liquidator.pos = (2, 3)
     liquidator.pick_up(poi)
     liquidator.ap = 2
-    liquidator.move((1, 2))
+    liquidator.move((1, 3))
     assert model.rescued == 1
     assert liquidator.carrying is None
     assert model.pois.active == []

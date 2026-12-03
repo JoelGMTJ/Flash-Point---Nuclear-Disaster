@@ -207,8 +207,8 @@ def test_the_seventh_rescue_wins():
     model = empty_model()
     model.rescued = 6
     liquidator = model.get_liquidator(1)
-    liquidator.pos = (2, 2)
-    liquidator.pick_up(add_poi(model, (2, 2), revealed=True))
+    liquidator.pos = (2, 3)
+    liquidator.pick_up(add_poi(model, (2, 3), revealed=True))
     model.step()
     assert (model.over, model.result, model.reason) == (True, "win", "rescued")
     assert "roll" not in [e["type"] for e in model.events]

@@ -40,13 +40,13 @@ def border_key(a, b):
 # ---------- Entrances and decontamination zones ----------
 # Entrances are gaps in the outer wall: always open.
 ENTRANCES = [
-    ((1, 2), (2, 2)),        # left
+    ((1, 3), (2, 3)),        # left (it was at row 2: one row down to make the board easier)
     ((8, 1), (8, 2)),        # top
     ((9, 7), (10, 7)),       # right
 ]
 
 # Outer cells in front of the entrances: liquidators start here
-DECONTAMINATION_ZONES = [(1, 2), (8, 1), (10, 7)]
+DECONTAMINATION_ZONES = [(1, 3), (8, 1), (10, 7)]
 
 # ---------- Walls ----------
 INNER_WALLS = [
