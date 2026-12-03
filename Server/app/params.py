@@ -34,7 +34,7 @@ VICTIMS_TO_WIN = 7
 VICTIMS_TO_LOSE = 4
 
 # ---------- Liquidators ----------
-LIQUIDATORS_PER_ZONE = 2
+LIQUIDATORS = 6              # shared out among the decontamination zones (2 in each one)
 
 # ---------- Radiation priority (points) ----------
 PRIORITY_HIGH = 3

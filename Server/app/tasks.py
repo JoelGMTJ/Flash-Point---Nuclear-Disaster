@@ -12,7 +12,7 @@ import math
 
 from app.map_data import in_house
 from app.params import (
-    AP_PER_TURN, CLEAN, DOOR_COST, HIGH, LOW, PRIORITY_BORDER, PRIORITY_DISTANCE, PRIORITY_HIGH,
+    CLEAN, DOOR_COST, HIGH, LOW, PRIORITY_BORDER, PRIORITY_DISTANCE, PRIORITY_HIGH,
     PRIORITY_LOW, PRIORITY_NEXT_TO_POI,
 )
 
@@ -162,7 +162,7 @@ class TaskBoard:
         best_ap = math.inf
         for lq in self.free_liquidators():
             ap = lq.routes().ap_to(liquidator.pos)
-            if ap <= AP_PER_TURN + lq.saved_ap and ap < best_ap:
+            if ap <= self.model.ap_per_turn + lq.saved_ap and ap < best_ap:
                 best = lq
                 best_ap = ap
         return best
